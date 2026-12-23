@@ -422,20 +422,35 @@
 
 #eliott-bingo .bingo-cell .cell-action {
   position: absolute;
-  inset: 34px 9px 34px;
+  inset: 12px 7px;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   padding: 5px;
   color: var(--dark);
-  font-family: Georgia, serif;
-  font-size: clamp(10px, 1.05vw, 14px);
-  line-height: 1.45;
   text-align: center;
-  overflow-wrap: anywhere;
   pointer-events: none;
   transition: opacity .35s ease;
+}
+
+#eliott-bingo .bingo-cell .cell-title {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(10px, 1.05vw, 14px);
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+#eliott-bingo .bingo-cell .cell-description {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(9px, .8vw, 11px);
+  font-style: italic;
+  line-height: 1.4;
+  opacity: .8;
 }
 
 #eliott-bingo .bingo-cell.is-checked .cell-action {
@@ -1685,23 +1700,31 @@ function renderGrid() {
     );
 
     button.setAttribute("aria-pressed", "false");
+const number = document.createElement("span");
+number.className = "cell-number";
+number.textContent = cell.id;
 
-    const number = document.createElement("span");
-    number.className = "cell-number";
-    number.textContent = cell.id;
+const action = document.createElement("span");
+action.className = "cell-action";
 
-    const action = document.createElement("span");
-    action.className = "cell-action";
-    action.textContent = cell.title;
+const title = document.createElement("strong");
+title.className = "cell-title";
+title.textContent = cell.title;
 
-    const check = document.createElement("span");
-    check.className = "cell-check";
-    check.textContent = "✓";
+const description = document.createElement("span");
+description.className = "cell-description";
+description.textContent = cell.description;
 
-    button.appendChild(number);
-    button.appendChild(action);
-    button.appendChild(check);
+action.appendChild(title);
+action.appendChild(description);
 
+const check = document.createElement("span");
+check.className = "cell-check";
+check.textContent = "✓";
+
+button.appendChild(number);
+button.appendChild(action);
+button.appendChild(check);
     // Une case cochée reste acquise : un second clic ne la décoche pas.
     button.addEventListener("click", function () {
       if (!state.checkedCells.includes(cell.id)) toggleCell(cell.id);
