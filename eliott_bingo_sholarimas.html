@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa — Eliott</title>
+<style>
+/* =================================================
+   ELIOTT — DIGITAL SCRAPBOOK
+================================================= */
+
+#eliott-bingo {
+  --paper: #f5f5f7;
+  --white: #ffffff;
+  --blue: #e9edf3;
+  --lavender: #e9e6f1;
+  --dark: #303541;
+  --ink: #343946;
+  --soft: #626b7a;
+  --muted: #9299a6;
+  --accent: #9299b9;
+  --accent-dark: #6d7698;
+  --accent-pale: #e7e9f2;
+  --border: #e1e3e9;
+  --success: #718e88;
+
+  width: 100%;
+  max-width: 1440px;
+  margin: 30px auto;
+  padding: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+#eliott-bingo *,
+#eliott-bingo *::before,
+#eliott-bingo *::after {
+  box-sizing: border-box;
+}
+
+#eliott-bingo [hidden] {
+  display: none !important;
+}
+
+#eliott-bingo button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#eliott-bingo button:focus-visible,
+#eliott-bingo summary:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+/* HEADER */
+
+#eliott-bingo .bingo-header {
+  text-align: center;
+  padding: 20px 10px 32px;
+}
+
+#eliott-bingo .header-kicker {
+  color: var(--accent-dark);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+#eliott-bingo .bingo-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 55px);
+  font-weight: normal;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 12px 0 7px;
+  color: var(--dark);
+}
+
+#eliott-bingo .bingo-header p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#eliott-bingo .header-decoration {
+  color: var(--accent);
+  margin-top: 15px;
+  letter-spacing: 8px;
+}
+
+/* LAYOUT */
+
+#eliott-bingo .bingo-layout {
+  display: grid;
+  grid-template-columns: minmax(190px,.85fr) minmax(300px,1.65fr) minmax(200px,.9fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+#eliott-bingo .bingo-panel {
+  min-width: 0;
+  padding: 22px;
+}
+
+#eliott-bingo .bingo-profile {
+  background: var(--blue);
+  transform: rotate(-.3deg);
+}
+
+#eliott-bingo .bingo-center {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgba(48,53,65,.045);
+  position: relative;
+  z-index: 1;
+}
+
+#eliott-bingo .bingo-rewards {
+  background: var(--lavender);
+  transform: rotate(.3deg);
+}
+
+#eliott-bingo .panel-label {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#eliott-bingo .panel-title {
+  color: var(--dark);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 7px 0;
+}
+
+/* PROFILE */
+
+#eliott-bingo .profile-topline,
+#eliott-bingo .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#eliott-bingo .profile-star,
+#eliott-bingo .rewards-decoration {
+  color: var(--accent-dark);
+  font-size: 18px;
+}
+
+#eliott-bingo .profile-photo-wrap {
+  padding: 7px;
+  background: white;
+  margin-top: 18px;
+  transform: rotate(1deg);
+  box-shadow: 2px 3px 10px rgba(48,53,65,.09);
+}
+
+#eliott-bingo .profile-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #dce1ea;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#eliott-bingo .profile-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#eliott-bingo .profile-placeholder {
+  color: var(--accent-dark);
+  text-align: center;
+}
+
+#eliott-bingo .profile-placeholder span {
+  display: block;
+  font-size: 36px;
+}
+
+#eliott-bingo .profile-placeholder small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+#eliott-bingo .photo-caption {
+  display: block;
+  text-align: right;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 11px;
+  padding-top: 5px;
+}
+
+#eliott-bingo .profile-identity {
+  margin-top: 25px;
+}
+
+#eliott-bingo .profile-player {
+  color: var(--soft);
+  font-size: 13px;
+  margin: 3px 0 15px;
+}
+
+#eliott-bingo .profile-name {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  margin: 3px 0;
+  color: var(--dark);
+}
+
+#eliott-bingo .character-label {
+  margin-top: 14px;
+}
+
+#eliott-bingo .profile-description {
+  margin-top: 18px;
+  padding: 13px;
+  background: rgba(255,255,255,.55);
+  border-left: 2px solid var(--accent);
+}
+
+#eliott-bingo .handwritten-mark {
+  display: block;
+  color: var(--accent-dark);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+#eliott-bingo .profile-text {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+#eliott-bingo .profile-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 23px 0;
+  color: var(--accent);
+}
+
+#eliott-bingo .profile-divider::before,
+#eliott-bingo .profile-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(109,118,152,.25);
+}
+
+#eliott-bingo .secret-santa-section h3 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 12px 0;
+  color: var(--dark);
+}
+
+#eliott-bingo .profile-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(109,118,152,.2);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* BINGO INTRO */
+
+#eliott-bingo .bingo-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+#eliott-bingo .bingo-intro .panel-title {
+  font-size: clamp(25px,3vw,34px);
+}
+
+#eliott-bingo .bingo-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+#eliott-bingo .bingo-stamp {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(8deg);
+  line-height: 1.3;
+}
+
+#eliott-bingo .bingo-stamp span {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+#eliott-bingo .bingo-stamp strong {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+/* IMAGE PUZZLE */
+
+#eliott-bingo .puzzle-paper {
+  padding: 12px;
+  background: #f2f2f5;
+  border: 1px solid #e6e6ec;
+  box-shadow: 3px 5px 12px rgba(48,53,65,.06);
+  transform: rotate(-.4deg);
+}
+
+#eliott-bingo .puzzle-paper-top,
+#eliott-bingo .puzzle-paper-bottom {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  padding: 3px 2px 10px;
+}
+
+#eliott-bingo .puzzle-paper-bottom {
+  padding: 10px 2px 2px;
+}
+
+#eliott-bingo .bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1;
+  background: white;
+  padding: 4px;
+}
+
+/* CASES CLIQUABLES */
+
+#eliott-bingo .bingo-cell {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 1px;
+  overflow: hidden;
+  background-color: #dfe2e9;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: filter .2s ease;
+}
+
+#eliott-bingo .bingo-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg,rgba(233,235,243,.95),rgba(207,213,225,.94));
+  opacity: 1;
+  transition: opacity .55s ease;
+  pointer-events: none;
+}
+
+#eliott-bingo .bingo-cell:hover::before {
+  opacity: .75;
+}
+
+#eliott-bingo .bingo-cell.is-checked::before {
+  opacity: 0;
+}
+
+#eliott-bingo .bingo-cell:hover {
+  filter: brightness(.96);
+}
+
+#eliott-bingo .bingo-cell .cell-number {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  color: var(--soft);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+#eliott-bingo .bingo-cell.is-checked .cell-number {
+  opacity: 0;
+}
+
+#eliott-bingo .bingo-cell .cell-check {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.95);
+  color: var(--success);
+  border-radius: 50%;
+  font-size: 14px;
+  opacity: 0;
+  transform: scale(.7);
+  transition: .3s;
+  pointer-events: none;
+}
+
+#eliott-bingo .bingo-cell.is-checked .cell-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#eliott-bingo .bingo-cell:focus-visible {
+  outline: 3px solid var(--accent-dark);
+  outline-offset: -3px;
+  z-index: 3;
+}
+
+/* PROGRESSION */
+
+#eliott-bingo .bingo-progress {
+  margin-top: 28px;
+}
+
+#eliott-bingo .progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#eliott-bingo .progress-label strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: normal;
+}
+
+#eliott-bingo .progress-note {
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 11px;
+}
+
+#eliott-bingo .progress-track {
+  height: 5px;
+  background: #eaebf0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#eliott-bingo .progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#aeb4ce,#727d9e);
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+#eliott-bingo .bingo-status {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+/* BUTTONS */
+
+#eliott-bingo .bingo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 24px;
+}
+
+#eliott-bingo .bingo-button {
+  padding: 9px 13px;
+  border: 1px solid var(--dark);
+  background: var(--dark);
+  color: white;
+  font-size: 10px;
+  transition: .2s;
+}
+
+#eliott-bingo .bingo-button:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+#eliott-bingo .bingo-button.reset-button {
+  margin-left: auto;
+  color: var(--muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+#eliott-bingo .bingo-button.reset-button:hover {
+  background: var(--accent-pale);
+  color: var(--ink);
+}
+
+#eliott-bingo .bingo-bottom-note {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  margin-top: 26px;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* REWARDS */
+
+#eliott-bingo .rewards-heading,
+#eliott-bingo .rewards-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#eliott-bingo .bingo-rewards .panel-title {
+  font-size: 27px;
+  margin-top: 10px;
+}
+
+#eliott-bingo .rewards-description {
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+#eliott-bingo .rewards-count {
+  padding: 10px 0;
+  border-top: 1px solid rgba(109,118,152,.22);
+  border-bottom: 1px solid rgba(109,118,152,.22);
+  margin-bottom: 14px;
+}
+
+#eliott-bingo .rewards-count span {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+#eliott-bingo .rewards-count strong {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: normal;
+  color: var(--accent-dark);
+}
+
+#eliott-bingo .reward-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#eliott-bingo details.reward-item {
+  background: rgba(255,255,255,.45);
+  border: 1px solid transparent;
+}
+
+#eliott-bingo details.reward-item:hover,
+#eliott-bingo details.reward-item[open] {
+  background: rgba(255,255,255,.85);
+}
+
+#eliott-bingo details.reward-item[open] {
+  border-color: rgba(109,118,152,.15);
+}
+
+#eliott-bingo .reward-item summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--soft);
+}
+
+#eliott-bingo .reward-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#eliott-bingo .reward-item summary::after {
+  content: "+";
+  color: var(--accent-dark);
+  font-size: 17px;
+}
+
+#eliott-bingo .reward-item[open] summary::after {
+  content: "−";
+}
+
+#eliott-bingo .reward-status {
+  color: var(--locked);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+#eliott-bingo .reward-item.is-unlocked .reward-status {
+  color: var(--success);
+}
+
+#eliott-bingo .reward-content,
+#eliott-bingo .reward-final-content {
+  border-top: 1px solid rgba(109,118,152,.15);
+  padding: 12px;
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+#eliott-bingo .reward-content strong,
+#eliott-bingo .reward-final-content strong {
+  display: block;
+  font-family: Georgia, serif;
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
+#eliott-bingo .reward-content img,
+#eliott-bingo .reward-final-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto;
+}
+
+/* FINAL GIFT */
+
+#eliott-bingo .final-reward-wrapper {
+  margin-top: 27px;
+}
+
+#eliott-bingo .final-reward-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--accent-dark);
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+}
+
+#eliott-bingo .reward-final {
+  background: white;
+  border: 1px solid rgba(109,118,152,.22);
+}
+
+#eliott-bingo .reward-final summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 11px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#eliott-bingo .reward-final summary::-webkit-details-marker {
+  display: none;
+}
+
+#eliott-bingo .final-gift-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-pale);
+  color: var(--accent-dark);
+}
+
+#eliott-bingo .final-gift-title {
+  flex: 1;
+}
+
+#eliott-bingo .final-gift-title strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+#eliott-bingo .final-gift-title small {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+#eliott-bingo .final-gift-arrow {
+  color: var(--accent-dark);
+  font-size: 17px;
+}
+
+#eliott-bingo .reward-final.is-unlocked {
+  border-color: var(--success);
+}
+
+#eliott-bingo .reward-final.is-unlocked .final-gift-icon {
+  background: #e4eee9;
+  color: var(--success);
+}
+
+#eliott-bingo .rewards-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(109,118,152,.22);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* MODAL */
+
+#eliott-bingo .bingo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(39,43,55,.75);
+  backdrop-filter: blur(7px);
+}
+
+#eliott-bingo .bingo-modal.is-visible {
+  display: flex;
+  animation: bingoFade .25s ease;
+}
+
+#eliott-bingo .modal-content {
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 35px 28px 25px;
+  background: var(--paper);
+  border: 8px solid white;
+  outline: 1px solid var(--border);
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+  color: var(--ink);
+  text-align: center;
+  animation: bingoAppear .3s ease;
+}
+
+#eliott-bingo .modal-icon {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+#eliott-bingo .modal-kicker {
+  display: block;
+  color: var(--accent-dark);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+#eliott-bingo .modal-title {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+#eliott-bingo .modal-body {
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+
+#eliott-bingo .modal-body h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  color: var(--dark);
+}
+
+#eliott-bingo .modal-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto;
+}
+
+#eliott-bingo .modal-close {
+  padding: 11px 23px;
+  border: 0;
+  background: var(--dark);
+  color: white;
+  font-size: 11px;
+}
+
+#eliott-bingo .modal-close:hover {
+  background: var(--accent-dark);
+}
+
+#eliott-bingo .modal-decoration {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#eliott-bingo .modal-decoration-bottom {
+  margin-top: 25px;
+  font-size: 8px;
+}
+
+@keyframes bingoFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bingoAppear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  #eliott-bingo .bingo-layout {
+    grid-template-columns: minmax(180px,.85fr) minmax(0,1.5fr);
+  }
+
+  #eliott-bingo .bingo-rewards {
+    grid-column: 1 / -1;
+    transform: none;
+  }
+
+  #eliott-bingo .reward-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  #eliott-bingo {
+    padding: 12px;
+    margin: 12px auto;
+  }
+
+  #eliott-bingo .bingo-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  #eliott-bingo .bingo-panel {
+    width: 100%;
+    padding: 18px;
+    transform: none;
+  }
+
+  #eliott-bingo .bingo-center { order: 0; }
+  #eliott-bingo .bingo-profile { order: 1; }
+  #eliott-bingo .bingo-rewards { order: 2; }
+
+  #eliott-bingo .profile-photo-wrap {
+    max-width: 280px;
+    margin: 18px auto 0;
+  }
+
+  #eliott-bingo .reward-list {
+    grid-template-columns: 1fr;
+  }
+
+  #eliott-bingo .bingo-tools {
+    gap: 6px;
+  }
+
+  #eliott-bingo .bingo-button {
+    flex: 1 1 auto;
+  }
+
+  #eliott-bingo .bingo-button.reset-button {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #eliott-bingo *,
+  #eliott-bingo *::before,
+  #eliott-bingo *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="eliott-bingo">
+
+  <header class="bingo-header">
+    <div class="header-kicker">✳ A LITTLE SECRET SANTA PROJECT ✳</div>
+    <h1 id="bingo-title"></h1>
+    <p id="bingo-subtitle"></p>
+    <div class="header-decoration">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </header>
+
+  <div class="bingo-layout">
+
+    <!-- PROFIL -->
+
+    <aside class="bingo-panel bingo-profile">
+
+      <div class="profile-topline">
+        <span class="panel-label">01 — POUR TOI</span>
+        <span class="profile-star">✳</span>
+      </div>
+
+      <div class="profile-photo-wrap">
+        <div class="profile-photo-frame">
+
+          <img
+            id="profile-image"
+            class="profile-image"
+            src=""
+            alt=""
+            hidden
+          >
+
+          <div class="profile-placeholder">
+            <span>✳</span>
+            <small>A LITTLE PORTRAIT</small>
+          </div>
+
+        </div>
+        <span class="photo-caption">Fall River, Massachusetts</span>
+      </div>
+
+      <div class="profile-identity">
+        <span class="panel-label">LA JOUEUSE</span>
+        <p class="profile-player" id="player-name"></p>
+
+        <span class="panel-label character-label">LE PERSONNAGE</span>
+        <h2 class="profile-name" id="character-name"></h2>
+      </div>
+
+      <div class="profile-description">
+        <span class="handwritten-mark">quelques mots sur lui…</span>
+        <div class="profile-text" id="profile-description"></div>
+      </div>
+
+      <div class="profile-divider"><span>✳</span></div>
+
+      <section class="secret-santa-section">
+        <div class="section-heading">
+          <span class="panel-label">02 — LE PETIT MOT</span>
+          <span class="panel-label">SS / 26</span>
+        </div>
+
+        <h3>A little<br>something for you.</h3>
+        <div class="profile-text" id="secret-santa-text"></div>
+      </section>
+
+      <div class="profile-footer">
+        <span>FAIT AVEC ♥</span>
+        <span>POUR TOI</span>
+      </div>
+
+    </aside>
+
+
+    <!-- BINGO -->
+
+    <main class="bingo-panel bingo-center">
+
+      <div class="bingo-intro">
+        <div>
+          <span class="panel-label">03 — LE BINGO</span>
+          <h2 class="panel-title">Le bingo d’Eliott.</h2>
+          <p class="bingo-subtitle">Révèle l’image et découvre les petites surprises.</p>
+        </div>
+
+        <div class="bingo-stamp">
+          <span>TON</span>
+          <strong>LUCKY</strong>
+          <span>GRILLE ✳</span>
+        </div>
+      </div>
+
+      <div class="puzzle-paper">
+
+        <div class="puzzle-paper-top">
+          <span>ELIOTT’S LITTLE COLLECTION</span>
+          <span>№ 001 — 009</span>
+        </div>
+
+        <div class="bingo-grid" id="bingo-grid"></div>
+
+        <div class="puzzle-paper-bottom">
+          <span>EVERY LITTLE PIECE COUNTS</span>
+          <span>✳</span>
+        </div>
+
+      </div>
+
+      <div class="bingo-progress">
+
+        <div class="progress-label">
+          <div>
+            <span class="panel-label">YOUR PROGRESS</span>
+            <strong id="progress-count">0 / 9</strong>
+          </div>
+          <span class="progress-note">slowly but surely ♡</span>
+        </div>
+
+        <div
+          class="progress-track"
+          id="progress-track"
+          role="progressbar"
+          aria-label="Progression du bingo"
+          aria-valuemin="0"
+          aria-valuemax="9"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <p class="bingo-status" id="bingo-status">
+          Ton petit bingo commence ici.
+        </p>
+
+      </div>
+
+      <div class="bingo-tools">
+        <button class="bingo-button reset-button" id="reset-button">
+          Start over ↺
+        </button>
+      </div>
+
+      <div class="bingo-bottom-note">
+        <span>A LITTLE SOMETHING, MADE FOR ELIOTT.</span>
+        <span>✳</span>
+      </div>
+
+    </main>
+
+
+    <!-- RECOMPENSES -->
+
+    <aside class="bingo-panel bingo-rewards">
+
+      <div class="rewards-heading">
+        <span class="panel-label">04 — LES CADEAUX</span>
+        <span class="rewards-decoration">✳</span>
+      </div>
+
+      <h2 class="panel-title">Little treasures.</h2>
+
+      <p class="rewards-description">
+        Chaque ligne complétée peut révéler un cadeau. La collection s’enrichira au fil de nos préparatifs.
+      </p>
+
+      <div class="rewards-count">
+        <span>CADEAUX DÉBLOQUÉS</span>
+        <strong id="reward-counter">0 / 2</strong>
+      </div>
+
+      <div class="reward-list" id="reward-list"></div>
+
+      <div class="final-reward-wrapper">
+
+        <div class="final-reward-label">
+          <span>LA SURPRISE FINALE</span>
+          <span>✦</span>
+        </div>
+
+        <details class="reward-final" id="final-reward">
+          <summary>
+            <span class="final-gift-icon">✳</span>
+            <span class="final-gift-title">
+              <strong>Une dernière surprise</strong>
+              <small id="final-status">Encore un secret…</small>
+            </span>
+            <span class="final-gift-arrow">↗</span>
+          </summary>
+
+          <div class="reward-final-content" id="final-reward-content">
+            Complète les neuf cases pour découvrir cette dernière surprise.
+          </div>
+        </details>
+
+      </div>
+
+      <div class="rewards-footer">
+        <span>AVEC TOUTE NOTRE AFFECTION</span>
+        <span>♡</span>
+      </div>
+
+    </aside>
+
+  </div>
+
+
+  <!-- MODALE -->
+
+  <div
+    class="bingo-modal"
+    id="bingo-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+
+    <div class="modal-content">
+
+      <div class="modal-decoration">✳ &nbsp; ✦ &nbsp; ✳</div>
+
+      <div class="modal-icon" id="modal-icon">🎁</div>
+
+      <span class="modal-kicker">A LITTLE SOMETHING FOR YOU</span>
+
+      <h2 class="modal-title" id="modal-title">A surprise!</h2>
+
+      <div class="modal-body" id="modal-body"></div>
+
+      <button class="modal-close" id="modal-close">
+        Lovely! Thank you ♡
+      </button>
+
+      <div class="modal-decoration modal-decoration-bottom">
+        MADE WITH LOVE · SECRET SANTA
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+(function () {
+"use strict";
+
+/* =================================================
+   1. CONFIGURATION
+================================================= */
+
+const CONFIG = {
+
+  id: "eliott-sholarimas",
+
+  title: "Eliott Foster",
+  subtitle: "Un Secret Santa imaginé pour Sholarimas",
+
+  player: "Sholarimas",
+  character: "Eliott Foster",
+
+  profile: {
+    image: "",
+    description:
+      "35 ans · Né à Fall River, Massachusetts.\n\n" +
+      "Ancien étudiant en droit puis pompier à Los Angeles, Eliott a choisi de se reconvertir dans la pâtisserie. Il est revenu à Fall River en avril 2026 pour tenter d'y reconstruire une vie plus sereine.\n\n" +
+      "Calme, discret et profondément protecteur, il exprime souvent son affection par de petites attentions. Il aime les matins tranquilles, le café chaud, la pluie et, surtout, préparer de bonnes choses pour les autres."
+  },
+
+  secretSantaText:
+    "Ce petit bingo a été préparé spécialement pour toi, Sholarimas, et pour Eliott.\n\n" +
+    "Coche les cases pour révéler progressivement l'image et découvrir les surprises. Chaque ligne complétée peut débloquer un cadeau.\n\n" +
+    "La collection est encore en cours de préparation : nous ajouterons les cadeaux au fur et à mesure. ♡",
+
+  image: {
+    url: "https://placehold.co/900x900/e8edf3/596174?text=IMAGE+ELIOTT"
+  },
+
+  cells: [
+    { id: 1, title: "Lorem ipsum dolor sit amet", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+    { id: 2, title: "Consectetur adipiscing elit", description: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+    { id: 3, title: "Sed do eiusmod tempor", description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco." },
+    { id: 4, title: "Incididunt ut labore", description: "Duis aute irure dolor in reprehenderit in voluptate velit esse." },
+    { id: 5, title: "Dolore magna aliqua", description: "Cillum dolore eu fugiat nulla pariatur." },
+    { id: 6, title: "Ut enim ad minim veniam", description: "Excepteur sint occaecat cupidatat non proident." },
+    { id: 7, title: "Quis nostrud exercitation", description: "Sunt in culpa qui officia deserunt mollit anim id est laborum." },
+    { id: 8, title: "Ullamco laboris nisi", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+    { id: 9, title: "Aliquip ex ea commodo", description: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." }
+  ],
+
+  rewards: [
+    {
+      id: "gift-01",
+      title: "Portrait chinois d'Eliott",
+      type: "text",
+      content: "Un portrait chinois imaginé autour de la personnalité, des goûts et de l'univers d'Eliott. Le contenu sera ajouté ensemble."
+    },
+    {
+      id: "gift-02",
+      title: "Un petit haïku",
+      type: "text",
+      content: "Quelques vers inspirés par Eliott, sous la forme d'un petit haïku. Le poème sera ajouté ensemble."
+    }
+  ],
+
+  finalReward: {
+    title: "Une dernière surprise",
+    type: "text",
+    content: "Cette dernière surprise sera imaginée et ajoutée ensemble lorsque nous aurons choisi ce qu'elle réserve. ♡"
+  }
+
+};
+
+
+/* =================================================
+   2. INITIALISATION
+================================================= */
+
+const ROOT = document.getElementById("eliott-bingo");
+
+if (!ROOT) {
+  console.error("Bingo : conteneur introuvable.");
+  return;
+}
+
+const $ = selector => ROOT.querySelector(selector);
+
+const LINES = [
+  { id: "row-1", label: "Horizontale 1", cells: [0,1,2] },
+  { id: "row-2", label: "Horizontale 2", cells: [3,4,5] },
+  { id: "row-3", label: "Horizontale 3", cells: [6,7,8] },
+  { id: "col-1", label: "Verticale 1", cells: [0,3,6] },
+  { id: "col-2", label: "Verticale 2", cells: [1,4,7] },
+  { id: "col-3", label: "Verticale 3", cells: [2,5,8] },
+  { id: "diag-1", label: "Diagonale ↘", cells: [0,4,8] },
+  { id: "diag-2", label: "Diagonale ↙", cells: [2,4,6] }
+];
+
+const STORAGE_KEY = "secret-santa-" + CONFIG.id;
+
+const EMPTY_STATE = () => ({
+  checkedCells: [],
+  unlockedLines: {},
+  usedRewards: [],
+  finalUnlocked: false
+});
+
+let state = loadState();
+let modalQueue = [];
+let modalOpen = false;
+
+
+/* =================================================
+   3. SAUVEGARDE AUTOMATIQUE
+================================================= */
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+
+    if (!raw) return EMPTY_STATE();
+
+    const saved = JSON.parse(raw);
+
+    if (!saved || !Array.isArray(saved.checkedCells)) {
+      return EMPTY_STATE();
+    }
+
+    return {
+      checkedCells: [...new Set(saved.checkedCells)].filter(id =>
+        CONFIG.cells.some(cell => cell.id === id)
+      ),
+
+      unlockedLines: saved.unlockedLines &&
+        typeof saved.unlockedLines === "object"
+        ? saved.unlockedLines
+        : {},
+
+      usedRewards: Array.isArray(saved.usedRewards)
+        ? [...new Set(saved.usedRewards)].filter(id =>
+            CONFIG.rewards.some(reward => reward.id === id)
+          )
+        : [],
+
+      finalUnlocked: saved.finalUnlocked === true
+    };
+
+  } catch (error) {
+    console.warn("Bingo : sauvegarde inaccessible.", error);
+    return EMPTY_STATE();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.warn("Bingo : impossible de sauvegarder.", error);
+  }
+}
+
+
+/* =================================================
+   4. CONTENU DU PROFIL
+================================================= */
+
+function renderProfile() {
+
+  $("#bingo-title").textContent = CONFIG.title;
+  $("#bingo-subtitle").textContent = CONFIG.subtitle;
+
+  $("#player-name").textContent = CONFIG.player;
+  $("#character-name").textContent = CONFIG.character;
+
+  $("#profile-description").textContent =
+    CONFIG.profile.description;
+
+  $("#secret-santa-text").textContent =
+    CONFIG.secretSantaText;
+
+  const image = $("#profile-image");
+  const placeholder = $(".profile-placeholder");
+
+  if (CONFIG.profile.image) {
+    image.src = CONFIG.profile.image;
+    image.alt = "Portrait de " + CONFIG.character;
+    image.hidden = false;
+    placeholder.hidden = true;
+  } else {
+    image.hidden = true;
+    placeholder.hidden = false;
+  }
+
+}
+
+
+/* =================================================
+   5. CONSTRUCTION DES CASES
+================================================= */
+
+function renderGrid() {
+
+  const grid = $("#bingo-grid");
+
+  grid.innerHTML = "";
+
+  CONFIG.cells.forEach((cell, index) => {
+
+    const row = Math.floor(index / 3);
+    const column = index % 3;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "bingo-cell";
+    button.dataset.cellId = String(cell.id);
+
+    button.style.backgroundImage =
+      `url("${CONFIG.image.url}")`;
+
+    button.style.backgroundPosition =
+      `${column * 50}% ${row * 50}%`;
+
+    button.setAttribute(
+      "aria-label",
+      cell.title + " : " + cell.description
+    );
+
+    button.setAttribute("aria-pressed", "false");
+
+    const number = document.createElement("span");
+    number.className = "cell-number";
+    number.textContent = cell.id;
+
+    const check = document.createElement("span");
+    check.className = "cell-check";
+    check.textContent = "✓";
+
+    button.appendChild(number);
+    button.appendChild(check);
+
+    // Gestion directe du clic sur chaque case.
+    button.addEventListener("click", function () {
+      toggleCell(cell.id);
+    });
+
+    grid.appendChild(button);
+
+  });
+
+}
+
+
+/* =================================================
+   6. COCHER / DÉCOCHER
+================================================= */
+
+function toggleCell(cellId) {
+
+  const index = state.checkedCells.indexOf(cellId);
+
+  if (index !== -1) {
+
+    // La case était cochée : on la décoche.
+    state.checkedCells.splice(index, 1);
+
+  } else {
+
+    // La case était vide : on la coche.
+    state.checkedCells.push(cellId);
+
+  }
+
+  checkCompletedLines();
+  checkFinalReward();
+
+  saveState();
+  updateInterface();
+
+}
+
+
+/* =================================================
+   7. DÉTECTION DES LIGNES
+================================================= */
+
+function isLineComplete(line) {
+
+  return line.cells.every(index => {
+    const cell = CONFIG.cells[index];
+    return cell && state.checkedCells.includes(cell.id);
+  });
+
+}
+
+function checkCompletedLines() {
+
+  LINES.forEach(line => {
+
+    // Une ligne déjà récompensée ne peut plus l'être.
+    if (state.unlockedLines[line.id]) return;
+
+    if (!isLineComplete(line)) return;
+
+    unlockLine(line);
+
+  });
+
+}
+
+
+/* =================================================
+   8. TIRAGE DES CADEAUX
+================================================= */
+
+function getAvailableRewards() {
+
+  return CONFIG.rewards.filter(reward =>
+    !state.usedRewards.includes(reward.id)
+  );
+
+}
+
+function unlockLine(line) {
+
+  const available = getAvailableRewards();
+
+  let reward = null;
+
+  if (available.length) {
+
+    const index = Math.floor(Math.random() * available.length);
+
+    reward = available[index];
+
+    state.usedRewards.push(reward.id);
+
+  }
+
+  state.unlockedLines[line.id] = {
+    rewardId: reward ? reward.id : null,
+    date: new Date().toISOString()
+  };
+
+  if (reward) {
+
+    openModal(
+      "🎁",
+      "Bingo !",
+      `<p>Tu as complété la ligne <strong>${line.label}</strong> !</p>
+       <p>Ton cadeau :</p>
+       <h3>${escapeHTML(reward.title)}</h3>
+       ${renderRewardContent(reward)}`
+    );
+
+  } else {
+
+    openModal(
+      "✳",
+      "Ligne complétée !",
+      "<p>Tous les cadeaux ont déjà été distribués. Bravo pour cette nouvelle ligne !</p>"
+    );
+
+  }
+
+}
+
+
+/* =================================================
+   9. AFFICHAGE DES CADEAUX
+================================================= */
+
+function renderRewardContent(reward) {
+
+  if (reward.type === "html") {
+    return reward.content;
+  }
+
+  if (reward.type === "image") {
+    return `<img src="${escapeAttribute(reward.content)}" alt="${escapeAttribute(reward.title)}">`;
+  }
+
+  return `<p>${escapeHTML(reward.content)}</p>`;
+
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+
+}
+
+function escapeAttribute(value) {
+  return escapeHTML(value);
+}
+
+
+/* =================================================
+   10. RECOMPENSE FINALE
+================================================= */
+
+function checkFinalReward() {
+
+  const complete = CONFIG.cells.every(cell =>
+    state.checkedCells.includes(cell.id)
+  );
+
+  if (!complete || state.finalUnlocked) return;
+
+  state.finalUnlocked = true;
+
+  const reward = CONFIG.finalReward;
+
+  openModal(
+    "🏆",
+    "Bingo terminé !",
+    `<p>Les neuf fragments sont réunis !</p>
+     <p>Tu as débloqué ton cadeau final :</p>
+     <h3>${escapeHTML(reward.title)}</h3>
+     ${renderRewardContent(reward)}`
+  );
+
+}
+
+
+/* =================================================
+   11. AFFICHAGE DES RÉCOMPENSES
+================================================= */
+
+function renderRewards() {
+
+  const container = $("#reward-list");
+  const previouslyOpen = new Set(
+    [...container.querySelectorAll("details[open]")].map(item => item.dataset.lineId)
+  );
+
+  container.innerHTML = "";
+
+  LINES.forEach(line => {
+
+    const unlocked = state.unlockedLines[line.id];
+
+    const reward = unlocked
+      ? CONFIG.rewards.find(item =>
+          item.id === unlocked.rewardId
+        )
+      : null;
+
+    const details = document.createElement("details");
+    details.className =
+      "reward-item" + (unlocked ? " is-unlocked" : "");
+    details.dataset.lineId = line.id;
+    details.open = previouslyOpen.has(line.id);
+
+    const summary = document.createElement("summary");
+
+    const title = document.createElement("span");
+    title.textContent = line.label;
+
+    const status = document.createElement("span");
+    status.className = "reward-status";
+    status.textContent = unlocked
+      ? (reward ? "Débloqué ✓" : "Complété")
+      : "Verrouillé";
+
+    summary.appendChild(title);
+    summary.appendChild(status);
+
+    const content = document.createElement("div");
+    content.className = "reward-content";
+
+    if (reward) {
+      content.innerHTML =
+        `<strong>${escapeHTML(reward.title)}</strong>` +
+        renderRewardContent(reward);
+    } else if (unlocked) {
+      content.textContent = "Cette ligne est complétée. Les prochaines surprises seront ajoutées au fur et à mesure. ♡";
+    } else {
+      content.textContent =
+        "Complète cette ligne pour découvrir l’un des cadeaux préparés pour Eliott.";
+    }
+
+    details.appendChild(summary);
+    details.appendChild(content);
+
+    container.appendChild(details);
+
+  });
+
+  updateFinalReward();
+
+}
+
+function updateFinalReward() {
+
+  const panel = $("#final-reward");
+  const content = $("#final-reward-content");
+  const status = $("#final-status");
+
+  if (state.finalUnlocked) {
+
+    panel.classList.add("is-unlocked");
+    status.textContent = "Débloquée ✓";
+
+    const reward = CONFIG.finalReward;
+
+    content.innerHTML =
+      `<strong>${escapeHTML(reward.title)}</strong>` +
+      renderRewardContent(reward);
+
+  } else {
+
+    panel.classList.remove("is-unlocked");
+    status.textContent = "Still a secret...";
+
+    content.textContent =
+      "Complète les neuf cases pour découvrir cette dernière surprise.";
+
+  }
+
+}
+
+
+/* =================================================
+   12. ACTUALISATION DE L'INTERFACE
+================================================= */
+
+function updateInterface() {
+
+  const checked = state.checkedCells.length;
+  const total = CONFIG.cells.length;
+
+  // Actualisation visuelle des cases.
+  ROOT.querySelectorAll(".bingo-cell").forEach(button => {
+
+    const id = Number(button.dataset.cellId);
+    const active = state.checkedCells.includes(id);
+
+    button.classList.toggle("is-checked", active);
+    button.setAttribute("aria-pressed", String(active));
+
+  });
+
+  // Progression.
+  $("#progress-count").textContent =
+    `${checked} / ${total}`;
+
+  $("#progress-fill").style.width =
+    `${checked / total * 100}%`;
+
+  $("#progress-track").setAttribute(
+    "aria-valuenow",
+    checked
+  );
+
+  $("#bingo-status").textContent =
+    checked === total
+      ? "Bravo, les neuf cases sont révélées !"
+      : "Continue à cocher les cases pour révéler ton image.";
+
+  // Nombre de récompenses.
+  $("#reward-counter").textContent =
+    `${state.usedRewards.length} / ${CONFIG.rewards.length}`;
+
+  renderRewards();
+
+}
+
+
+/* =================================================
+   13. MODALES AVEC FILE D'ATTENTE
+================================================= */
+
+function openModal(icon, title, content) {
+
+  modalQueue.push({ icon, title, content });
+
+  if (!modalOpen) showNextModal();
+
+}
+
+function showNextModal() {
+
+  if (!modalQueue.length) {
+    modalOpen = false;
+    return;
+  }
+
+  modalOpen = true;
+
+  const item = modalQueue.shift();
+
+  $("#modal-icon").textContent = item.icon;
+  $("#modal-title").textContent = item.title;
+  $("#modal-body").innerHTML = item.content;
+
+  const modal = $("#bingo-modal");
+
+  modal.classList.add("is-visible");
+  modal.setAttribute("aria-hidden", "false");
+
+  $("#modal-close").focus();
+
+}
+
+function closeModal() {
+
+  const modal = $("#bingo-modal");
+
+  modal.classList.remove("is-visible");
+  modal.setAttribute("aria-hidden", "true");
+
+  modalOpen = false;
+
+  if (modalQueue.length) {
+    showNextModal();
+  }
+
+}
+
+$("#modal-close").addEventListener("click", closeModal);
+
+$("#bingo-modal").addEventListener("click", event => {
+
+  if (event.target === $("#bingo-modal")) {
+    closeModal();
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape" && modalOpen) {
+    closeModal();
+  }
+
+});
+
+
+/* =================================================
+   14. REINITIALISATION
+================================================= */
+
+$("#reset-button").addEventListener("click", function () {
+
+  if (!window.confirm(
+    "Attention ! Cela effacera toutes les cases cochées et les cadeaux obtenus. Continuer ?"
+  )) return;
+
+  state = EMPTY_STATE();
+  modalQueue = [];
+
+  saveState();
+  updateInterface();
+
+  openModal(
+    "↻",
+    "Bingo réinitialisé",
+    "<p>Tu peux recommencer ton bingo !</p>"
+  );
+
+});
+
+
+/* =================================================
+   15. DÉMARRAGE
+================================================= */
+
+renderProfile();
+renderGrid();
+updateInterface();
+
+console.info("Bingo Eliott : initialisation réussie.");
+
+})();
+</script>
+
+</body>
+</html>
