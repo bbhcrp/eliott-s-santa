@@ -420,6 +420,28 @@
   filter: brightness(.96);
 }
 
+#eliott-bingo .bingo-cell .cell-action {
+  position: absolute;
+  inset: 34px 9px 34px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  color: var(--dark);
+  font-family: Georgia, serif;
+  font-size: clamp(10px, 1.05vw, 14px);
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+#eliott-bingo .bingo-cell.is-checked .cell-action {
+  opacity: 0;
+}
+
 #eliott-bingo .bingo-cell .cell-number {
   position: absolute;
   top: 8px;
@@ -543,17 +565,6 @@
   border-color: var(--accent-dark);
 }
 
-#eliott-bingo .bingo-button.reset-button {
-  margin-left: auto;
-  color: var(--muted);
-  background: transparent;
-  border-color: transparent;
-}
-
-#eliott-bingo .bingo-button.reset-button:hover {
-  background: var(--accent-pale);
-  color: var(--ink);
-}
 
 #eliott-bingo .bingo-bottom-note {
   display: flex;
@@ -942,9 +953,6 @@
     flex: 1 1 auto;
   }
 
-  #eliott-bingo .bingo-button.reset-button {
-    margin-left: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1095,12 +1103,6 @@
 
       </div>
 
-      <div class="bingo-tools">
-        <button class="bingo-button reset-button" id="reset-button">
-          Start over ↺
-        </button>
-      </div>
-
       <div class="bingo-bottom-note">
         <span>A LITTLE SOMETHING, MADE FOR ELIOTT.</span>
         <span>✳</span>
@@ -1239,29 +1241,48 @@ const CONFIG = {
   },
 
   cells: [
-    { id: 1, title: "Lorem ipsum dolor sit amet", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
-    { id: 2, title: "Consectetur adipiscing elit", description: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
-    { id: 3, title: "Sed do eiusmod tempor", description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco." },
-    { id: 4, title: "Incididunt ut labore", description: "Duis aute irure dolor in reprehenderit in voluptate velit esse." },
-    { id: 5, title: "Dolore magna aliqua", description: "Cillum dolore eu fugiat nulla pariatur." },
-    { id: 6, title: "Ut enim ad minim veniam", description: "Excepteur sint occaecat cupidatat non proident." },
-    { id: 7, title: "Quis nostrud exercitation", description: "Sunt in culpa qui officia deserunt mollit anim id est laborum." },
-    { id: 8, title: "Ullamco laboris nisi", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
-    { id: 9, title: "Aliquip ex ea commodo", description: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." }
+    { id: 1, title: "Eliott a préparé une pâtisserie pour quelqu’un.", description: "Un dessert, quelques biscuits ou un gâteau : l’important, c’est de l’avoir fait pour faire plaisir." },
+    { id: 2, title: "Eliott a pris un moment rien que pour lui.", description: "Un instant de calme sans chercher à se rendre utile ni à régler les problèmes des autres." },
+    { id: 3, title: "Eliott a partagé un café avec quelqu’un.", description: "Un café chaud, une conversation tranquille ou simplement un moment de présence." },
+    { id: 4, title: "Eliott a évoqué un souvenir de Fall River.", description: "Un souvenir heureux, une anecdote ou un détail de sa vie avant son départ." },
+    { id: 5, title: "Eliott a accepté qu’on prenne soin de lui.", description: "Même pour une petite chose : demander de l’aide ou ne pas refuser une attention." },
+    { id: 6, title: "Eliott a profité d’un jour de pluie.", description: "Depuis une fenêtre, au chaud avec un café, ou dehors : il a pris le temps de savourer ce moment." },
+    { id: 7, title: "Eliott a découvert un nouvel endroit à Fall River.", description: "Une rue, une boutique, un café ou un coin de la ville qu’il ne connaissait pas encore." },
+    { id: 8, title: "Sholarimas a écrit une scène du quotidien d’Eliott.", description: "Un moment simple, sans grand événement : une matinée, une recette, une promenade ou une conversation." },
+    { id: 9, title: "Sholarimas a offert à Eliott un moment de douceur.", description: "Une scène où il peut souffler, se sentir entouré ou simplement connaître un peu de sérénité." }
   ],
 
   rewards: [
     {
       id: "gift-01",
       title: "Portrait chinois d'Eliott",
-      type: "text",
-      content: "Un portrait chinois imaginé autour de la personnalité, des goûts et de l'univers d'Eliott. Le contenu sera ajouté ensemble."
+      type: "html",
+      content: `
+        <p><em>Si Eliott était…</em></p>
+        <p><strong>Une couleur :</strong> un bleu-gris doux, comme le ciel de Fall River avant la pluie. Une teinte discrète, apaisante, qui ne cherche pas à attirer l'attention.</p>
+        <p><strong>Un moment de la journée :</strong> le tout début du matin, quand la ville dort encore, que le café est chaud et que rien ne presse.</p>
+        <p><strong>Un lieu :</strong> une cuisine encore silencieuse, avec de la farine sur le plan de travail et la promesse de quelque chose de bon à partager.</p>
+        <p><strong>Un temps :</strong> une pluie fine et régulière, celle qui accompagne les pensées sans les brusquer.</p>
+        <p><strong>Un élément :</strong> l'eau, comme la rivière de sa ville natale : parfois calme en surface, toujours traversée de courants plus profonds.</p>
+        <p><strong>Un objet :</strong> une ancre. Pas pour retenir qui que ce soit, mais pour rappeler qu'il est possible de retrouver un endroit où se poser.</p>
+        <p><strong>Une saveur :</strong> celle d'une pâtisserie tout juste sortie du four, généreusement préparée et offerte à quelqu'un d'autre.</p>
+        <p><strong>Un son :</strong> le bruit de la pluie contre une vitre, mêlé au tintement discret d'une cuillère dans une tasse.</p>
+        <p><strong>Une qualité :</strong> la constance. Cette façon d'être présent, de veiller sur les autres et de tenir ses promesses sans avoir besoin de le faire remarquer.</p>
+        <p><strong>Un verbe :</strong> reconstruire. Lentement, patiemment, sans chercher à redevenir celui qu'il était avant.</p>
+      `
     },
     {
       id: "gift-02",
       title: "Un petit haïku",
-      type: "text",
-      content: "Quelques vers inspirés par Eliott, sous la forme d'un petit haïku. Le poème sera ajouté ensemble."
+      type: "html",
+      content: `
+        <p style="text-align:center; font-family:Georgia,serif; font-size:17px; line-height:2.1;">
+          L'aube dore le pain<br>
+          La pluie tombe sur Fall River<br>
+          Un cœur se réchauffe
+        </p>
+        <p style="text-align:center; font-size:11px; opacity:.75;">Pour Eliott, entre les matins tranquilles, la pluie familière et les douceurs que l'on prépare pour les autres. ♡</p>
+      `
     }
   ],
 
@@ -1434,16 +1455,21 @@ function renderGrid() {
     number.className = "cell-number";
     number.textContent = cell.id;
 
+    const action = document.createElement("span");
+    action.className = "cell-action";
+    action.textContent = cell.title;
+
     const check = document.createElement("span");
     check.className = "cell-check";
     check.textContent = "✓";
 
     button.appendChild(number);
+    button.appendChild(action);
     button.appendChild(check);
 
-    // Gestion directe du clic sur chaque case.
+    // Une case cochée reste acquise : un second clic ne la décoche pas.
     button.addEventListener("click", function () {
-      toggleCell(cell.id);
+      if (!state.checkedCells.includes(cell.id)) toggleCell(cell.id);
     });
 
     grid.appendChild(button);
@@ -1459,19 +1485,9 @@ function renderGrid() {
 
 function toggleCell(cellId) {
 
-  const index = state.checkedCells.indexOf(cellId);
-
-  if (index !== -1) {
-
-    // La case était cochée : on la décoche.
-    state.checkedCells.splice(index, 1);
-
-  } else {
-
-    // La case était vide : on la coche.
-    state.checkedCells.push(cellId);
-
-  }
+  // Les cases sont définitives : aucune action de décochage.
+  if (state.checkedCells.includes(cellId)) return;
+  state.checkedCells.push(cellId);
 
   checkCompletedLines();
   checkFinalReward();
@@ -1841,31 +1857,6 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && modalOpen) {
     closeModal();
   }
-
-});
-
-
-/* =================================================
-   14. REINITIALISATION
-================================================= */
-
-$("#reset-button").addEventListener("click", function () {
-
-  if (!window.confirm(
-    "Attention ! Cela effacera toutes les cases cochées et les cadeaux obtenus. Continuer ?"
-  )) return;
-
-  state = EMPTY_STATE();
-  modalQueue = [];
-
-  saveState();
-  updateInterface();
-
-  openModal(
-    "↻",
-    "Bingo réinitialisé",
-    "<p>Tu peux recommencer ton bingo !</p>"
-  );
 
 });
 
